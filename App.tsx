@@ -433,7 +433,7 @@ const App: React.FC = () => {
   const playPanel = (
     <>
       {/* What to find: big, so it reads from across the room. Hidden on phones (the plane says it). */}
-      <Card className="hidden text-center xl:block">
+      <Card className="find-card hidden shrink-0 text-center xl:block">
         <p className="text-xs font-semibold tracking-wide text-muted uppercase">Find</p>
         <p key={drop?.id} className="pop-in font-brand text-6xl leading-tight font-semibold">
           {drop ? coordinateToString(drop.target) : '–'}
@@ -446,7 +446,7 @@ const App: React.FC = () => {
       <Hud score={stats.score} streak={stats.streak} timeLeft={timeLeft} duration={MAIN_DURATION} scoreKey={stats.hits || undefined} />
 
       {/* How close the next +10 bonus is; it says so when it lands. */}
-      <div className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-2.5 shadow-sm ring-1 ring-line" aria-live="polite">
+      <div className="bonus-strip flex shrink-0 items-center gap-3 rounded-2xl bg-surface px-4 py-2.5 shadow-sm ring-1 ring-line" aria-live="polite">
         {streakNote ? (
           <p key={streakNote} className="pop-in flex-1 text-center font-semibold text-accent">
             {streakNote}
@@ -478,7 +478,7 @@ const App: React.FC = () => {
         Accuracy <span className="font-semibold text-fg tabular-nums">{accuracyText}</span>
       </p>
 
-      <div className="hidden items-center gap-2 xl:flex">
+      <div className="hidden shrink-0 items-center gap-2 xl:flex">
         <Button onClick={() => setPaused((p) => !p)} className="flex-1" disabled={!playing}>
           {paused ? <Play size={16} className="fill-current" /> : <Pause size={16} className="fill-current" />}
           {paused ? 'Resume' : 'Pause'}

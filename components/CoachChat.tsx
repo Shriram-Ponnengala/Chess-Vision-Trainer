@@ -44,8 +44,8 @@ function Typing() {
 const CoachChat: React.FC<{ messages: CoachMessage[]; typing: boolean; accuracy: string }> = ({ messages, typing, accuracy }) => {
   const mood = messages[messages.length - 1]?.mood ?? 'happy';
   return (
-    <section className="coach-chat hidden min-h-0 flex-1 flex-col rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line xl:flex" aria-label="VCA Coach, your coach">
-      <header className="flex items-center gap-3">
+    <section className="coach-chat hidden min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line xl:flex" aria-label="VCA Coach, your coach">
+      <header className="coach-head flex shrink-0 items-center gap-3">
         <CoachAvatar mood={mood} size={56} />
         <div className="min-w-0 flex-1">
           <p className="font-brand text-lg leading-tight font-semibold">VCA Coach</p>
@@ -60,7 +60,7 @@ const CoachChat: React.FC<{ messages: CoachMessage[]; typing: boolean; accuracy:
       </header>
 
       {/* Newest at the bottom, like a chat. Older bubbles scroll off the top. */}
-      <div className="relative mt-3 min-h-24 flex-1">
+      <div className="coach-list relative mt-3 min-h-0 flex-1">
         <div className="absolute inset-0 flex flex-col justify-end gap-2 overflow-hidden" aria-live="polite">
           {messages.map((m, i) => (
             <p

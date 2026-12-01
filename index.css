@@ -775,6 +775,39 @@ body {
   30% { transform: translateY(-4px); opacity: 1; }
 }
 
+/* Old messages fade out at the top instead of being cut through the middle. */
+.coach-list {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.25rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 1.25rem);
+}
+
+/* Short windows: the side panel compacts so the coach keeps room for messages. */
+@media (min-width: 80rem) and (max-height: 860px) {
+  .find-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.5rem;
+  }
+  .find-card > p:nth-child(2) {
+    font-size: 2.25rem;
+  }
+  .find-card > div {
+    flex: 1;
+    margin: 0;
+    max-width: none;
+  }
+}
+@media (min-width: 80rem) and (max-height: 680px) {
+  .bonus-strip,
+  .coach-head {
+    display: none;
+  }
+  .coach-list {
+    margin-top: 0;
+  }
+}
+
 /* ───────────────────────── Results card (components/FlightLog.tsx) ───────────────────────── */
 
 /* A boarding pass: rounded ticket and stub, with half-circle notches cut where they tear apart. */
